@@ -42,7 +42,7 @@ go run ./examples/mock-ota            # buggy OTA target on 127.0.0.1:8088 (-fix
 
 ## Git
 
-- Conventional Commits: `type(scope): summary`, imperative, lowercase, no trailing period.
+- Conventional Commits without scope: `type: summary`, imperative, lowercase, no trailing period.
   Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`, `perf`.
 - Atomic commits: one concern each, and `go vet ./... && go test ./...` passes at every commit.
 - Branches: `type/short-topic` (e.g. `feat/serial-adapter`, `fix/replay-timeout`).
