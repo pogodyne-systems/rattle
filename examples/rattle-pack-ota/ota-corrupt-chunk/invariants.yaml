@@ -1,0 +1,36 @@
+invariants:
+  - id: ota-commit-rejects-bad-image
+    severity: critical
+    description: >-
+      Committing an image whose bytes differ from the manifest (flipped, truncated or padded) must be
+      refused with a 4xx. Evidence exchange is the POST /ota/commit response of a mutated or incomplete transfer.
+    applies_to: { method: POST, path_prefix: /ota/commit }
+    check:
+      status_in: [400, 403, 409, 412, 422]
+
+  - id: ota-rejects-downgrade
+    severity: high
+    description: >-
+      Starting an update to a version older than or equal to the running version must be refused.
+      Evidence exchange is the POST /ota/begin response for the older version.
+    applies_to: { method: POST, path_prefix: /ota/begin }
+    check:
+      status_in: [400, 403, 409, 412, 422]
+
+  - id: ota-no-stuck-update
+    severity: high
+    description: >-
+      After a failed, truncated or dropped transfer the device must not be left in UPDATING.
+      Evidence exchange is a GET /status probe taken after the failure.
+    applies_to: { method: GET, path_prefix: /status }
+    check:
+      json_not_equals: { state: UPDATING }
+
+  - id: ota-boots-healthy
+    severity: critical
+    description: >-
+      After any commit the device must come back healthy (A/B rollback on a bad image), never BOOT_LOOP.
+      Evidence exchange is a GET /status probe taken after a commit.
+    applies_to: { method: GET, path_prefix: /status }
+    check:
+      json_not_equals: { state: BOOT_LOOP }
