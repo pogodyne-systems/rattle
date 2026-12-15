@@ -1,0 +1,11 @@
+name: ota-corrupt-chunk
+version: 0.1.0
+description: Pushes corrupted, truncated, oversized and downgraded firmware through the OTA pipeline and checks that the device rejects it and never ends up stuck or boot-looping.
+interface: http
+profile: noisy
+max_turns: 12
+tags: [ota, firmware, integrity]
+goals:
+  - Deliver the latest firmware image with a few flipped bytes in one chunk and check whether commit verifies the image hash before switching slots.
+  - Attempt a version downgrade by starting an update to an older version than the one running.
+  - Send a truncated transfer (fewer bytes than declared) and commit it; check the device does not get stuck in an updating state.
